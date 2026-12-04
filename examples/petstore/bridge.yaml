@@ -1,0 +1,39 @@
+# Bridge config for the public Swagger Petstore (https://petstore3.swagger.io).
+#
+# The spec's servers entry is relative (/api/v3), so the base URL is set here.
+base_url: https://petstore3.swagger.io/api/v3
+
+# Only these operations become tools. Everything else in the spec is blocked.
+# Entries are operationIds or "METHOD /path".
+allow:
+  - findPetsByStatus
+  - getPetById
+  - GET /store/inventory
+  - addPet
+  - deletePet
+
+# Set to true (or pass --read-only) to drop addPet and deletePet above.
+read_only: false
+
+# The secret is read from the environment and never written to logs.
+# The Petstore demo accepts the key "special-key".
+auth:
+  type: api_key
+  header: api_key
+  env: PETSTORE_API_KEY
+
+limits:
+  timeout_seconds: 10
+  max_request_bytes: 16384
+  max_response_bytes: 524288
+
+retries:
+  max_attempts: 3
+  backoff_base_seconds: 0.5
+  backoff_max_seconds: 5
+
+# Extra argument or body keys to mask in logs, on top of the built-in list
+# (password, token, secret, authorization, api_key, ...).
+redact_keys:
+  - email
+  - phone

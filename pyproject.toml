@@ -25,6 +25,9 @@ dependencies = [
     "pyyaml>=6.0",
 ]
 
+[project.scripts]
+openapi-mcp-bridge = "openapi_mcp_bridge.cli:main"
+
 [project.urls]
 Repository = "https://github.com/yuvalshavit14/openapi-mcp-bridge"
 
